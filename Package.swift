@@ -28,6 +28,7 @@ let package = Package(
     products: [
         .library(
             name: "GTMAppAuth",
+            type: .dynamic,
             targets: ["GTMAppAuth"]
         )
     ],
@@ -40,7 +41,8 @@ let package = Package(
             name: "GTMAppAuth",
             dependencies: [
                 "GTMSessionFetcherCore",
-                "AppAuthCore"
+                .product(name: "AppAuth", package: "AppAuth")
+                         //"AppAuthCore"
             ],
             path: "GTMAppAuth/Sources",
             sources: [
